@@ -118,6 +118,48 @@ curl http://localhost:8000/stores/STORE_BLR_002/metrics
 pytest tests/ -q
 ```
 
+## Part E — Live Dashboard (Bonus +10 points)
+
+Real-time streaming dashboard showing metrics update as events flow in from the detection pipeline. Proves pipeline ↔ API connection is genuine (not just batch-processed).
+
+**Start API first:**
+```bash
+docker compose up
+# Wait for health check to pass (green ✓)
+```
+
+**In another terminal, run the dashboard:**
+```bash
+cd store-intelligence
+.venv/bin/python app/dashboard.py --events-file data/events.jsonl
+```
+
+**What you'll see:**
+- 📊 Real-time store metrics (visitors, conversion rate, purchases, queue depth)
+- ⏱️ Zone dwell times updating live
+- 🔗 Conversion funnel with drop-off % by stage
+- ⚠️ Active anomalies (queue spikes, stale feeds, conversion drops)
+- 📈 Ingestion stats (events streamed, batches sent)
+
+**Customization:**
+```bash
+# Faster streaming
+.venv/bin/python app/dashboard.py --batch-size 5 --delay 1.0
+
+# Different store
+.venv/bin/python app/dashboard.py --store-id STORE_BLR_002
+
+# Different API
+.venv/bin/python app/dashboard.py --api-url http://192.168.1.100:8000
+```
+
+The dashboard streams events in configurable batches, queries the API for metrics, and updates the live display every second. This demonstrates:
+- ✅ Pipeline generates structured events
+- ✅ API accepts real-time event batches (no 5xx errors)
+- ✅ Metrics compute correctly and update live
+- ✅ Anomalies detect and display in real-time
+
 ## Next step
 
 **Step 9:** Write `docs/DESIGN.md` and `docs/CHOICES.md` (required for submission).
+

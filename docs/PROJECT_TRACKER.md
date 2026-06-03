@@ -35,7 +35,8 @@ Hours left   : 10
 | 7 | Intelligence API | ✅ FastAPI `app/` — all endpoints |
 | 8 | Docker + tests | ✅ `docker-compose.yml` + `tests/` (8 passing) |
 | 9 | DESIGN.md + CHOICES.md | ✅ Comprehensive architecture + decision docs |
-| 10 | Submit + prep follow-up video | 🔄 In progress |
+| 10 | Live Dashboard (Part E bonus) | ✅ `app/dashboard.py` — real-time metrics streaming |
+| 11 | Submit + follow-up video | 🔄 Ready for submission |
 
 ---
 
