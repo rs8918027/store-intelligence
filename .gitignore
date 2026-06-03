@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+events.jsonl
+yolov8n.pt
+.venv/
+*.db
+data/test_store.db
+.DS_Store

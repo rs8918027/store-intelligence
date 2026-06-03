@@ -1,0 +1,64 @@
+{
+  "store_id": "ST1008",
+  "store_name": "Brigade_Bangalore",
+  "city": "Bangalore",
+  "footage_date": "2026-04-10",
+  "timezone": "Asia/Kolkata",
+  "cameras": [
+    {
+      "file": "CAM 1.mp4",
+      "camera_id": "CAM_FLOOR_SKIN_01",
+      "role": "main_floor_skincare",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "frame_count": 4193,
+      "duration_seconds": 139.8,
+      "sample_timestamp_on_screen": "10/04/2026 20:11:37"
+    },
+    {
+      "file": "CAM 2.mp4",
+      "camera_id": "CAM_FLOOR_MAKEUP_01",
+      "role": "main_floor_makeup",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "frame_count": 3774,
+      "duration_seconds": 125.8,
+      "sample_timestamp_on_screen": "10/04/2026 20:11:05"
+    },
+    {
+      "file": "CAM 3.mp4",
+      "camera_id": "CAM_ENTRY_01",
+      "role": "entry_exit",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "frame_count": 4436,
+      "duration_seconds": 147.9,
+      "sample_timestamp_on_screen": "10/04/2026 20:11:xx"
+    },
+    {
+      "file": "CAM 4.mp4",
+      "camera_id": "CAM_BACKOFFICE_01",
+      "role": "back_office_staff",
+      "width": 1920,
+      "height": 1080,
+      "fps": 25,
+      "frame_count": 3647,
+      "duration_seconds": 145.9,
+      "sample_timestamp_on_screen": "10/04/2026 20:10:58"
+    },
+    {
+      "file": "CAM 5.mp4",
+      "camera_id": "CAM_BILLING_01",
+      "role": "billing_checkout",
+      "width": 1920,
+      "height": 1080,
+      "fps": 25,
+      "frame_count": 3465,
+      "duration_seconds": 138.6,
+      "sample_timestamp_on_screen": "10/04/2026 20:10:57"
+    }
+  ]
+}

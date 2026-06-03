@@ -1,0 +1,144 @@
+{
+  "store_id": "ST1008",
+  "store_name": "Brigade_Bangalore",
+  "city": "Bangalore",
+  "aliases": ["STORE_BLR_002"],
+  "coordinate_system": "normalized",
+  "coordinate_note": "Polygons use [x, y] in 0.0-1.0 relative to each camera frame (origin top-left). Calibrate with pipeline/calibrate_zones.py if needed.",
+  "open_hours": {
+    "timezone": "Asia/Kolkata",
+    "daily": { "open": "10:00", "close": "22:00" }
+  },
+  "cameras": [
+    {
+      "camera_id": "CAM_ENTRY_01",
+      "source_file": "CAM 3.mp4",
+      "role": "entry_exit",
+      "customer_metrics": true
+    },
+    {
+      "camera_id": "CAM_FLOOR_SKIN_01",
+      "source_file": "CAM 1.mp4",
+      "role": "main_floor_skincare",
+      "customer_metrics": true
+    },
+    {
+      "camera_id": "CAM_FLOOR_MAKEUP_01",
+      "source_file": "CAM 2.mp4",
+      "role": "main_floor_makeup",
+      "customer_metrics": true
+    },
+    {
+      "camera_id": "CAM_BILLING_01",
+      "source_file": "CAM 5.mp4",
+      "role": "billing_checkout",
+      "customer_metrics": true
+    },
+    {
+      "camera_id": "CAM_BACKOFFICE_01",
+      "source_file": "CAM 4.mp4",
+      "role": "back_office_staff",
+      "customer_metrics": false,
+      "staff_only": true
+    }
+  ],
+  "entry_threshold": {
+    "camera_id": "CAM_ENTRY_01",
+    "line": [[0.38, 0.62], [0.88, 0.55]],
+    "inbound_side": "below",
+    "notes": "Crossing from below line (outside/dark floor) toward inside (wood floor) = ENTRY; reverse = EXIT"
+  },
+  "zones": [
+    {
+      "zone_id": "ENTRY_OUTSIDE",
+      "display_name": "Outside entrance",
+      "camera_id": "CAM_ENTRY_01",
+      "polygon": [[0.0, 0.45], [1.0, 0.45], [1.0, 1.0], [0.0, 1.0]],
+      "category": "circulation",
+      "sku_zone": null
+    },
+    {
+      "zone_id": "ENTRY_INSIDE",
+      "display_name": "Inside entrance lobby",
+      "camera_id": "CAM_ENTRY_01",
+      "polygon": [[0.0, 0.0], [1.0, 0.0], [1.0, 0.45], [0.0, 0.45]],
+      "category": "circulation",
+      "sku_zone": null
+    },
+    {
+      "zone_id": "SKINCARE",
+      "display_name": "Skincare aisle",
+      "camera_id": "CAM_FLOOR_SKIN_01",
+      "polygon": [[0.05, 0.05], [0.95, 0.05], [0.95, 0.75], [0.05, 0.75]],
+      "category": "retail",
+      "sku_zone": "SKINCARE",
+      "departments": ["skin"]
+    },
+    {
+      "zone_id": "MOISTURISER",
+      "display_name": "Moisturiser / serum wall (Minimalist, Aqualogica)",
+      "camera_id": "CAM_FLOOR_SKIN_01",
+      "polygon": [[0.55, 0.08], [0.95, 0.08], [0.95, 0.55], [0.55, 0.55]],
+      "category": "retail",
+      "sku_zone": "MOISTURISER",
+      "departments": ["skin"]
+    },
+    {
+      "zone_id": "MAKEUP",
+      "display_name": "Makeup brand wall",
+      "camera_id": "CAM_FLOOR_MAKEUP_01",
+      "polygon": [[0.1, 0.05], [0.95, 0.05], [0.95, 0.8], [0.1, 0.8]],
+      "category": "retail",
+      "sku_zone": "MAKEUP",
+      "departments": ["makeup"]
+    },
+    {
+      "zone_id": "VANITY",
+      "display_name": "Makeup vanity / try-on station",
+      "camera_id": "CAM_FLOOR_MAKEUP_01",
+      "polygon": [[0.0, 0.15], [0.22, 0.15], [0.22, 0.65], [0.0, 0.65]],
+      "category": "service",
+      "sku_zone": "MAKEUP",
+      "departments": ["makeup"]
+    },
+    {
+      "zone_id": "BILLING",
+      "display_name": "Checkout counter",
+      "camera_id": "CAM_BILLING_01",
+      "polygon": [[0.0, 0.0], [0.55, 0.0], [0.55, 0.65], [0.0, 0.65]],
+      "category": "billing",
+      "sku_zone": null,
+      "tracks_queue": true
+    },
+    {
+      "zone_id": "BILLING_QUEUE",
+      "display_name": "Billing queue area",
+      "camera_id": "CAM_BILLING_01",
+      "polygon": [[0.0, 0.55], [0.7, 0.55], [0.7, 1.0], [0.0, 1.0]],
+      "category": "billing",
+      "sku_zone": null,
+      "tracks_queue": true
+    },
+    {
+      "zone_id": "STAFF_BACKOFFICE",
+      "display_name": "Back office / stock room",
+      "camera_id": "CAM_BACKOFFICE_01",
+      "polygon": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
+      "category": "staff",
+      "sku_zone": null,
+      "staff_only": true
+    }
+  ],
+  "department_to_zone": {
+    "skin": "SKINCARE",
+    "makeup": "MAKEUP",
+    "hair": "SKINCARE",
+    "fragrance": "MAKEUP",
+    "bath-and-body": "SKINCARE",
+    "personal-care": "SKINCARE"
+  },
+  "conversion_rules": {
+    "pos_correlation_window_seconds": 300,
+    "description": "Visitor in BILLING or BILLING_QUEUE within 5 minutes before POS timestamp counts as converted"
+  }
+}

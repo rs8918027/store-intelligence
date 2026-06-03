@@ -1,0 +1,58 @@
+{
+  "store_id": "ST1008",
+  "footage_date": "2026-04-10",
+  "timezone": "Asia/Kolkata",
+  "timestamp_format_on_video": "DD/MM/YYYY HH:MM:SS",
+  "derivation_formula": "event_time = clip_start_local + (frame_index / fps)",
+  "analysis_window_start_local": "2026-04-10T20:08:06+05:30",
+  "analysis_window_end_local": "2026-04-10T20:12:47+05:30",
+  "analysis_window_note": "Union of all clip start/end times (frame 0 OSD + duration). Use for filtering POS during video replay.",
+  "clips": [
+    {
+      "camera_id": "CAM_ENTRY_01",
+      "source_file": "CAM 3.mp4",
+      "clip_start_local": "2026-04-10T20:08:06",
+      "fps": 30,
+      "frame_count": 4436,
+      "clip_end_local": "2026-04-10T20:10:34",
+      "clip_start_source": "OSD frame 0"
+    },
+    {
+      "camera_id": "CAM_FLOOR_MAKEUP_01",
+      "source_file": "CAM 2.mp4",
+      "clip_start_local": "2026-04-10T20:10:02",
+      "fps": 30,
+      "frame_count": 3774,
+      "clip_end_local": "2026-04-10T20:12:08",
+      "clip_start_source": "OSD frame 0"
+    },
+    {
+      "camera_id": "CAM_FLOOR_SKIN_01",
+      "source_file": "CAM 1.mp4",
+      "clip_start_local": "2026-04-10T20:10:27",
+      "fps": 30,
+      "frame_count": 4193,
+      "clip_end_local": "2026-04-10T20:12:47",
+      "clip_start_source": "OSD frame 0"
+    },
+    {
+      "camera_id": "CAM_BACKOFFICE_01",
+      "source_file": "CAM 4.mp4",
+      "clip_start_local": "2026-04-10T20:09:45",
+      "fps": 25,
+      "frame_count": 3647,
+      "clip_end_local": "2026-04-10T20:12:11",
+      "clip_start_source": "OSD frame 0"
+    },
+    {
+      "camera_id": "CAM_BILLING_01",
+      "source_file": "CAM 5.mp4",
+      "clip_start_local": "2026-04-10T20:09:48",
+      "fps": 25,
+      "frame_count": 3465,
+      "clip_end_local": "2026-04-10T20:12:06",
+      "clip_start_source": "OSD frame 0"
+    }
+  ],
+  "utc_conversion": "Append +05:30 then convert to UTC for event timestamps (Z suffix)"
+}
