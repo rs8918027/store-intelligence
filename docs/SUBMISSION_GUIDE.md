@@ -245,6 +245,28 @@ We'll walk through:
 Questions? See docs/DESIGN.md and docs/CHOICES.md for full details."
 ```
 
+#### **Section 4 (Bonus): Live Dashboard (1-2 min)**
+*Optional: Show the live dashboard to demonstrate real-time API connection (Part E, +10 bonus points)*
+
+1. Start API:
+   ```bash
+   docker-compose up -d
+   sleep 5
+   ```
+2. In new terminal, run dashboard:
+   ```bash
+   python app/dashboard.py --events-file data/events.jsonl --batch-size 10 --delay 2
+   ```
+3. Show dashboard updating live:
+   - 📊 Metrics (visitors, conversion rate, purchases)
+   - ⏱️ Zone dwell times
+   - 🔗 Conversion funnel
+   - ⚠️ Active anomalies
+4. Explain:
+   - Events streamed to API in real-time batches
+   - Dashboard queries /metrics, /funnel, /anomalies every second
+   - Proves pipeline ↔ API connection is genuine (not just batch-processed)
+
 ### Recording Tips
 
 **Tools:**
@@ -307,7 +329,10 @@ I am submitting my solution for the Store Intelligence challenge:
 5. ✅ Comprehensive documentation
    - DESIGN.md: System architecture & event lifecycle
    - CHOICES.md: 12 key technical decisions with trade-off analysis
-
+6. ✅ Part E Bonus: Live Dashboard (+10 points)
+   - Real-time metric streaming from API
+   - app/dashboard.py: Terminal UI with rich library
+   - Demonstrates genuine pipeline ↔ API connection
 **Demo Video:** [YouTube link] (5 min walkthrough of detection → API → metrics)
 
 **Key Highlights:**
